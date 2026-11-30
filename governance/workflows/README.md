@@ -10,6 +10,7 @@
 |---|---|
 | `assignment-workflow.md` | Full assignment workflow end-to-end (intake through retrospective) |
 | `assignment-iterative-process.md` | Iterative implementation loop (once implementation begins) |
+| `delegated-assignment-workflow.md` | Extends the assignment workflow: plan split into units run by smaller models as agents and subagents, verified, classified and integrated (v0, 2026-11-29) |
 
 ---
 
