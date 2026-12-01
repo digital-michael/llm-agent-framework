@@ -28,6 +28,7 @@ Each technology directory contains:
 | `bash/` | Bash scripting (portability, safety, POSIX) |
 | `python/` | Python (packaging, typing, async, common frameworks) |
 | `rust/` | Rust (ownership, Cargo, error handling, async) |
+| `makefile/` | Makefiles (the six standard targets, the `build/` directory, safe-to-run rules) |
 
 ---
 

@@ -12,4 +12,5 @@ LLM Agents are generally strong Go collaborators. Go's explicit error handling a
 - Error handling: Go errors are values; LLM Agents sometimes generate overly terse error handling or swallow errors silently
 - Goroutine safety: concurrent code requires explicit review; LLM Agents can produce data races
 - Module management: `go.mod` and `go.sum` must stay in sync; verify after any dependency changes
+- Project layout: source in `cmd/` and packages, not at the repository root; see `instructions.md` (Project Layout)
 - Interface design: Go interfaces are implicit; LLM Agents sometimes over-engineer interface hierarchies against Go idiom
