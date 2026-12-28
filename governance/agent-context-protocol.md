@@ -97,13 +97,17 @@ At the start of every new conversation, the agent emits a **Locked-In declaratio
 
 ```
 Locked-In | <context-type> | profile:<name>
+   layers: personal ✓  team ✓  division –  infrastructure ✓
    loaded: <aspect> ✓  <aspect> ✓  ...
 ```
 
 ```
 Not Locked-In | <context-type> | profile:none
+   layers: personal ✓  team ✗  division –  infrastructure ✓
    missing: <aspect>  — [brief reason]
 ```
+
+**`layers:`** lists the four layers of Layer Resolution in precedence order: `✓` loaded, `–` not configured in `.llm-framework.yml`, `✗` configured but could not be read (for example, the path does not exist). A `✗` layer means governance is missing, so the declaration is Not Locked-In and `missing:` names the layer and its path.
 
 **Context types:**
 
