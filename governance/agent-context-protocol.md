@@ -62,11 +62,32 @@ If the project's `.llm-framework.yml` has a `personal:` field set, load the pers
    - `<personal>/collaboration-preferences.md` — overrides `governance/collaboration-directives.md`'s autonomy-level defaults
    - `<personal>/collaboration-patterns.md` — extends `governance/collaboration-patterns.md` (named/numbered entries replace matching ones; new entries add to the set)
    - `<personal>/roles-guide.md` — overrides `governance/agent-roles-guide.md`
-3. Load domain/team files next, then project-specific files — personal is the most general "who," domain/project narrow to "what."
+3. Load the team and division layers next (see Layer Resolution below), then project-specific files — personal is the most general "who," domain/project narrow to "what."
 
 **`personal_identity`** is a single stable resolution key — deliberately independent of any OS login name (varies per workstation for the same person) and of any single git platform's username (GitHub/GitLab/Forgejo/Bitbucket usernames may differ from each other for the same person). Per-platform username mapping, if needed, belongs inside the personal profile repo itself (e.g. its README), not duplicated into every project's `.llm-framework.yml`.
 
 **Team/shared repos:** a personal profile is cross-repo — the same `personal:`/`personal_identity:` values are committed into any project's `.llm-framework.yml` regardless of whether that project's domain is solo or team-shared, as long as there is currently one real operator across those repos. This does not yet solve the case of a repo with more than one actual contributor, each needing their own personal profile loaded from the same committed dotfile — that requires a per-developer local override mechanism (e.g. a gitignored `.llm-framework.local.yml`) that does not exist yet. Build it when a second real contributor actually needs it, not preemptively.
+
+---
+
+## Layer Resolution
+
+`.llm-framework.yml` names up to four layers. `infrastructure:` is required; the others are optional, and a key that is absent means that layer is skipped — no error.
+
+| Layer | Key | Holds |
+|---|---|---|
+| Personal | `personal:` | One person's working preferences (see Personal Profile Resolution) |
+| Team | `team:` | What a team has agreed to change |
+| Division | `division:` | What a division mandates for all of its teams |
+| Infrastructure | `infrastructure:` | This repository — the defaults |
+
+**Precedence:** personal > team > division > infrastructure. The most specific layer wins.
+
+**Resolving one governance file** (for example `governance/testing-standards.md`): look for the file at the same path in each configured layer, from the most specific to the least. Personal files follow the mapping in Personal Profile Resolution above.
+
+1. The most specific layer that has the file decides. If its front matter says `override: replacement`, or has no `override` field, use that file alone.
+2. If it says `override: extend`, its named or numbered items replace the matching items of the next layer down that has the file; everything else in that file stays in effect. If that file also says `extend`, continue down the same way.
+3. If no layer above infrastructure has the file, the infrastructure version applies.
 
 ---
 
