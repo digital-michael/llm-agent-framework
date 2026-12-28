@@ -32,21 +32,29 @@ Each project declares its mode via `.llm-framework.yml` at the project root.
 ```
 .
 ├── README.md                          # This file
+├── glossary-of-terms.md               # Framework terminology
+├── TODO.md                            # Deferred refinements
 │
 ├── docs/                              # Human-facing documentation
 │   ├── getting-started.md             # How to adopt the framework
 │   ├── enterprise-setup.md            # Team and personal layer setup
-│   └── features.md                    # Directory map and feature overview
+│   ├── features.md                    # Directory map and feature overview
+│   └── tooling.md                     # Tool and skill contracts
 │
 ├── governance/                        # Agent-facing: protocols, standards, workflows
+│   ├── first-principles-reasoning.md  # Reasoning discipline (always loaded)
+│   ├── separation-of-concerns.md      # Categorization discipline (always loaded)
 │   ├── agent-context-protocol.md      # Context loading protocol (Locked-In, profiles)
 │   ├── collaboration-directives.md    # Autonomy levels, reinforcement loop
 │   ├── collaboration-patterns.md      # Default collaboration strengths/weaknesses
 │   ├── agent-roles-guide.md           # Work modes, role matrix
 │   ├── engineering-principles.md      # SOLID, DRY, GRASP, architectural standards
 │   ├── testing-standards.md           # Testing by environment, coverage targets
+│   ├── best-practices.md              # Standing practices BP-1 to BP-8
+│   ├── rlc.md                         # Resource Lifecycle Contract
+│   ├── ux-design-principles.md        # Platform-agnostic UI/UX principles
 │   ├── system-prompts/                # Base system prompt template
-│   ├── workflows/                     # Assignment lifecycle and iterative process
+│   ├── workflows/                     # Assignment, iterative, delegated, retrofit workflows
 │   ├── lessons-learned/               # Lessons template and structure
 │   └── assignments/                   # Assignment template
 │
@@ -55,6 +63,7 @@ Each project declares its mode via `.llm-framework.yml` at the project root.
 │   ├── go/
 │   ├── java/
 │   ├── javascript/
+│   ├── makefile/
 │   ├── node/
 │   ├── python/
 │   └── rust/
@@ -89,7 +98,7 @@ Team and personal profiles override infrastructure by placing a file at the matc
 - `override: replacement` — entire file replaces the infrastructure version
 - `override: extend` — named/numbered items in this file replace matching items only; the rest remains in effect
 
-Resolution order: **personal > team > infrastructure**
+Resolution order: **personal > team > division > infrastructure**
 
 ---
 

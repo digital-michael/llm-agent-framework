@@ -69,9 +69,9 @@ llm-agent-framework-tools/    ← platform-specific implementations
 
 **Contract:**
 - Read: `.llm-framework.yml` from the project root (or a declared path)
-- Resolve: which layers are present (infrastructure, team, personal)
+- Resolve: which layers are present (infrastructure, division, team, personal)
 - Determine: operating mode (Standalone / Team / Full)
-- For each governance file the agent needs: resolve the correct version using override order (personal > team > infrastructure), respecting `override: replacement` vs `override: extend` semantics
+- For each governance file the agent needs: resolve the correct version using override order (personal > team > division > infrastructure), respecting `override: replacement` vs `override: extend` semantics
 - Output: resolved layer map available to the agent for the session
 
 **When to use:** Automatically, at every session start. Part of the Locked-In protocol defined in `governance/agent-context-protocol.md`.

@@ -1,3 +1,8 @@
+---
+template-version: 1.0.0
+override: replacement
+---
+
 # Core UX Design Principles for Software Interfaces
 
 *Last updated: September 8, 2026*

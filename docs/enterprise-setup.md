@@ -9,10 +9,10 @@
 The framework uses a layered model. Each layer is optional and adds specificity:
 
 ```
-personal > team/org > infrastructure
+personal > team/org > division > infrastructure
 ```
 
-More specific always wins. Infrastructure provides the defaults. Team overrides what the team has agreed to change. Personal overrides what the individual prefers. Layers not present are simply skipped.
+More specific always wins. Infrastructure provides the defaults. Division (optional, `division:` in `.llm-framework.yml`) overrides what the division mandates. Team overrides what the team has agreed to change. Personal overrides what the individual prefers. Layers not present are simply skipped.
 
 ---
 
@@ -87,7 +87,7 @@ personal: ~/Projects/personal/jane
 
 ## Override Mechanics
 
-When the agent loads context, it resolves files in priority order: personal > team > infrastructure.
+When the agent loads context, it resolves files in priority order: personal > team > division > infrastructure.
 
 Each governance file declares its override behavior in its front matter:
 
@@ -135,6 +135,6 @@ For large organizations with multiple teams under a shared division:
     └── jane/
 ```
 
-`.llm-framework.yml` supports multiple team layers resolved in order. See the template for the full field reference.
+`.llm-framework.yml` supports one optional `division:` layer, resolved between team and infrastructure (personal > team > division > infrastructure). See the template for the full field reference.
 
 > **Note:** Enterprise division structures are a recognized extension point. The framework does not prescribe a specific hierarchy — adapt the layering to match your organization's actual governance structure.

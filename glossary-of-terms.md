@@ -96,7 +96,7 @@ Standard classification of agent memory types:
 Mapped in `governance/agent-context-protocol.md`.
 
 ### Override System (replacement / extend)
-Mechanism by which team and personal profiles customize infrastructure defaults. Each governance file carries `override: replacement` (entire file replaces) or `override: extend` (named items replace matching items only). Resolution order: personal > team > infrastructure.
+Mechanism by which team and personal profiles customize infrastructure defaults. Each governance file carries `override: replacement` (entire file replaces) or `override: extend` (named items replace matching items only). Resolution order: personal > team > division > infrastructure.
 
 ### Sparse Checkout
 A git feature for checking out only a subset of a repository's files. Used in the initial profile scaffolding pattern to copy template files from infrastructure without establishing a submodule relationship.
